@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ชื่อเว็บไซต์ของฉัน</title>
+    <meta name="description" content="เว็บไซต์แสดงโพสต์และปุ่มดาวน์โหลด" />
+    <meta property="og:title" content="ชื่อเว็บไซต์ของฉัน" />
+    <meta property="og:description" content="เว็บไซต์แสดงโพสต์และปุ่มดาวน์โหลด" />
+    <meta property="og:type" content="website" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --surface-muted: #efede7;
+        --border: #e2dfd6;
+        --text: #1a1a18;
+        --text-secondary: #5c5a53;
+        --accent: #1d5b53;
+        --accent-hover: #164842;
+        --accent-contrast: #ffffff;
+        --pin-bg: #fdf3e1;
+        --pin-text: #8c5200;
+        --pin-border: #edd3a3;
+        --disabled-bg: #e4e2dc;
+        --disabled-text: #595751;
+        --disabled-border: #d0cdc4;
+        --note-bg: #f2f4f3;
+        --note-highlight-bg: #fdf6e7;
+        --note-highlight-border: #e5c687;
+        --danger-bg: #fef2f2;
+        --danger-border: #f5c2c0;
+        --danger-text: #9f1d14;
+        --radius: 14px;
+        --radius-sm: 10px;
+        --shadow: 0 1px 2px rgba(26, 26, 24, 0.04), 0 4px 16px rgba(26, 26, 24, 0.04);
+        --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Leelawadee UI", "Thonburi", "Sukhumvit Set", Tahoma, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121312;
+          --surface: #1b1d1b;
+          --surface-muted: #232623;
+          --border: #2d312d;
+          --text: #ecebe6;
+          --text-secondary: #a8a69d;
+          --accent: #5cb5a7;
+          --accent-hover: #73c4b7;
+          --accent-contrast: #0b1c19;
+          --pin-bg: #2b2314;
+          --pin-text: #f2be6b;
+          --pin-border: #59431d;
+          --disabled-bg: #2a2d29;
+          --disabled-text: #b0aea5;
+          --disabled-border: #3b3f3a;
+          --note-bg: #202421;
+          --note-highlight-bg: #2c2516;
+          --note-highlight-border: #755b26;
+          --danger-bg: #2a1716;
+          --danger-border: #632824;
+          --danger-text: #f7a7a1;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 6px 20px rgba(0, 0, 0, 0.18);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-wrap: break-word;
+      }
+
+      .page-wrap {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+
+      /* 1. Header */
+      .site-header {
+        padding: 8px 0 20px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+      }
+
+      .site-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        overflow-wrap: anywhere;
+      }
+
+      .site-subtitle {
+        margin: 8px 0 0;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.5;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+
+      /* 2. Download Card */
+      .download-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        margin-bottom: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .download-top {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .download-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .download-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .download-version {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2px 8px;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      .download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        background: var(--accent);
+        color: var(--accent-contrast);
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.3;
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+        overflow-wrap: anywhere;
+      }
+
+      .download-btn:hover {
+        background: var(--accent-hover);
+      }
+
+      .download-btn:active {
+        transform: translateY(1px);
+      }
+
+      .download-btn:focus-visible,
+      .btn-retry:focus-visible,
+      .footer-link:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .download-btn[aria-disabled="true"] {
+        background: var(--disabled-bg);
+        color: var(--disabled-text);
+        border-color: var(--disabled-border);
+        cursor: pointer;
+        transform: none;
+      }
+
+      .download-btn[aria-disabled="true"]:hover {
+        background: var(--disabled-bg);
+      }
+
+      .download-note {
+        margin: 14px 0 0;
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        background: var(--note-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .download-note.is-highlighted {
+        background: var(--note-highlight-bg);
+        border-color: var(--note-highlight-border);
+        color: var(--text);
+      }
+
+      .btn-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      /* 3. Posts Section */
+      .posts-section {
+        margin-bottom: 28px;
+      }
+
+      .section-heading-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .section-heading {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .section-count {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      .posts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .post-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .post-card.is-pinned {
+        border-color: var(--pin-border);
+      }
+
+      .post-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .pin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--pin-bg);
+        color: var(--pin-text);
+        border: 1px solid var(--pin-border);
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .pin-badge svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+
+      .post-date {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      .post-title {
+        margin: 0 0 10px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .post-image-wrap {
+        margin: 12px 0;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--surface-muted);
+      }
+
+      .post-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 460px;
+        object-fit: cover;
+      }
+
+      .post-content {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--text);
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+
+      /* States */
+      .state-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px 18px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+
+      .state-title {
+        margin: 0 0 6px;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .state-text {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        overflow-wrap: anywhere;
+      }
+
+      .state-card.is-error {
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+        color: var(--danger-text);
+      }
+
+      .state-card.is-error .state-text {
+        color: var(--danger-text);
+      }
+
+      .btn-retry {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        min-width: 140px;
+        padding: 10px 20px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.98rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-retry:hover {
+        background: var(--surface-muted);
+      }
+
+      /* Loading skeleton */
+      .loading-spinner {
+        width: 28px;
+        height: 28px;
+        margin: 0 auto 12px;
+        border-radius: 50%;
+        border: 3px solid var(--border);
+        border-top-color: var(--accent);
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loading-spinner {
+          animation: none;
+          border-top-color: var(--accent);
+        }
+        .download-btn,
+        .download-note,
+        .btn-retry {
+          transition: none;
+        }
+      }
+
+      /* 4. Footer */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+      }
+
+      .footer-updated {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .footer-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 10px;
+        margin: -6px -10px;
+        border-radius: 8px;
+        color: var(--text-secondary);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-size: 0.875rem;
+      }
+
+      .footer-link:hover {
+        color: var(--text);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (min-width: 560px) {
+        .page-wrap {
+          padding: 32px 24px 48px;
+        }
+
+        .download-top {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        }
+
+        .download-info {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .download-meta {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+
+        .download-btn {
+          width: auto;
+          min-width: 180px;
+          max-width: 280px;
+          flex-shrink: 0;
+        }
+
+        .download-note {
+          margin-top: 14px;
+        }
+
+        .post-card {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <!-- 1. หัวเว็บ -->
+      <header class="site-header" id="site-header">
+        <h1 class="site-title" id="site-title">กำลังโหลด...</h1>
+        <p class="site-subtitle hidden" id="site-subtitle"></p>
+      </header>
+
+      <main id="main-content">
+        <!-- สถานะกำลังโหลด -->
+        <section class="state-card" id="state-loading" aria-live="polite" aria-busy="true">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p class="state-title">กำลังโหลดข้อมูล</p>
+          <p class="state-text">กรุณารอสักครู่...</p>
+        </section>
+
+        <!-- สถานะโหลดไม่สำเร็จ -->
+        <section class="state-card is-error hidden" id="state-error" role="alert">
+          <p class="state-title">โหลดข้อมูลไม่สำเร็จ</p>
+          <p class="state-text" id="error-detail">ไม่สามารถอ่านไฟล์ data.json ได้ในขณะนี้</p>
+          <button type="button" class="btn-retry" id="btn-retry">ลองใหม่</button>
+        </section>
+
+        <!-- 2. กล่องดาวน์โหลด -->
+        <section class="download-card hidden" id="download-section" aria-label="ส่วนดาวน์โหลด">
+          <div class="download-top">
+            <div class="download-info">
+              <div class="download-meta">
+                <span class="download-label">ดาวน์โหลด</span>
+                <span class="download-version hidden" id="download-version"></span>
+              </div>
+            </div>
+            <a id="download-btn" class="download-btn" href="#download-note">ดาวน์โหลด</a>
+          </div>
+          <p class="download-note hidden" id="download-note" aria-live="polite"></p>
+        </section>
+
+        <!-- 3. รายการโพสต์ -->
+        <section class="posts-section hidden" id="posts-section" aria-label="รายการโพสต์">
+          <div class="section-heading-row">
+            <h2 class="section-heading">ประกาศและโพสต์</h2>
+            <span class="section-count" id="posts-count"></span>
+          </div>
+          <div class="state-card hidden" id="state-empty">
+            <p class="state-title">ยังไม่มีโพสต์</p>
+            <p class="state-text">เมื่อมีการเผยแพร่ข้อมูล รายการโพสต์จะแสดงที่นี่</p>
+          </div>
+          <ul class="posts-list" id="posts-list"></ul>
+        </section>
+      </main>
+
+      <!-- 4. ท้ายเว็บ -->
+      <footer class="site-footer hidden" id="site-footer">
+        <p class="footer-updated" id="last-updated"></p>
+        <a class="footer-link" href="editor.html">แก้ไขข้อมูล</a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var elTitle = document.getElementById('site-title');
+        var elSubtitle = document.getElementById('site-subtitle');
+        var elLoading = document.getElementById('state-loading');
+        var elError = document.getElementById('state-error');
+        var elErrorDetail = document.getElementById('error-detail');
+        var elRetry = document.getElementById('btn-retry');
+        var elDownloadSection = document.getElementById('download-section');
+        var elDownloadVersion = document.getElementById('download-version');
+        var elDownloadBtn = document.getElementById('download-btn');
+        var elDownloadNote = document.getElementById('download-note');
+        var elPostsSection = document.getElementById('posts-section');
+        var elPostsCount = document.getElementById('posts-count');
+        var elEmpty = document.getElementById('state-empty');
+        var elPostsList = document.getElementById('posts-list');
+        var elFooter = document.getElementById('site-footer');
+        var elLastUpdated = document.getElementById('last-updated');
+
+        var currentDownloadActive = false;
+        var currentDownloadNote = '';
+        var noteHighlightTimer = null;
+
+        function toText(value) {
+          return typeof value === 'string' ? value : '';
+        }
+
+        function isValidHttpsUrl(raw) {
+          var s = toText(raw).trim();
+          if (!s || !/^https:\/\//i.test(s)) {
+            return false;
+          }
+          try {
+            var u = new URL(s);
+            return u.protocol === 'https:' && Boolean(u.hostname);
+          } catch (_err) {
+            return false;
+          }
+        }
+
+        function isSafeImageUrl(raw) {
+          var s = toText(raw).trim();
+          if (!s) {
+            return false;
+          }
+          if (isValidHttpsUrl(s)) {
+            return true;
+          }
+          // อนุญาตเฉพาะ images/ชื่อไฟล์ ที่ไม่มี .. หรืออักขระต้องห้าม
+          if (s.indexOf('images/') === 0 && s.length > 7) {
+            var rest = s.slice(7);
+            if (rest.indexOf('..') !== -1 || rest.indexOf('\\') !== -1) {
+              return false;
+            }
+            if (/[\s<>:"|?*]/.test(rest)) {
+              return false;
+            }
+            return true;
+          }
+          return false;
+        }
+
+        function formatThaiDate(dateStr) {
+          var s = toText(dateStr).trim();
+          if (!s) {
+            return '';
+          }
+          var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+          if (match) {
+            var y = Number(match[1]);
+            var m = Number(match[2]) - 1;
+            var d = Number(match[3]);
+            var dt = new Date(Date.UTC(y, m, d));
+            if (
+              dt.getUTCFullYear() === y &&
+              dt.getUTCMonth() === m &&
+              dt.getUTCDate() === d
+            ) {
+              try {
+                return new Intl.DateTimeFormat('th-TH', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  timeZone: 'UTC'
+                }).format(dt);
+              } catch (_err) {
+                return s;
+              }
+            }
+          }
+          return s;
+        }
+
+        function formatThaiDateTime(isoStr) {
+          var s = toText(isoStr).trim();
+          if (!s) {
+            return '';
+          }
+          var dt = new Date(s);
+          if (isNaN(dt.getTime())) {
+            return s;
+          }
+          try {
+            return new Intl.DateTimeFormat('th-TH', {
+              dateStyle: 'long',
+              timeStyle: 'short'
+            }).format(dt);
+          } catch (_err) {
+            return dt.toLocaleString('th-TH');
+          }
+        }
+
+        function createSvgIcon(pathData, className) {
+          var svgNS = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          if (className) {
+            svg.setAttribute('class', className);
+          }
+          var path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', pathData);
+          svg.appendChild(path);
+          return svg;
+        }
+
+        function setViewState(state) {
+          elLoading.classList.toggle('hidden', state !== 'loading');
+          elError.classList.toggle('hidden', state !== 'error');
+          elDownloadSection.classList.toggle('hidden', state !== 'ready');
+          elPostsSection.classList.toggle('hidden', state !== 'ready');
+          elFooter.classList.toggle('hidden', state !== 'ready');
+        }
+
+        function showDownloadNote(highlight) {
+          var text = currentDownloadNote.trim() || 'ยังไม่เปิดให้ดาวน์โหลดในขณะนี้';
+          elDownloadNote.textContent = text;
+          elDownloadNote.classList.remove('hidden');
+          if (highlight) {
+            elDownloadNote.classList.remove('is-highlighted');
+            void elDownloadNote.offsetWidth;
+            elDownloadNote.classList.add('is-highlighted');
+            if (noteHighlightTimer) {
+              clearTimeout(noteHighlightTimer);
+            }
+            noteHighlightTimer = setTimeout(function () {
+              elDownloadNote.classList.remove('is-highlighted');
+            }, 2600);
+          }
+        }
+
+        function renderDownload(download) {
+          var dl = download && typeof download === 'object' ? download : {};
+          var enabled = dl.enabled === true;
+          var url = toText(dl.url).trim();
+          var btnText = toText(dl.button_text).trim() || 'ดาวน์โหลด';
+          var version = toText(dl.version).trim();
+          var note = toText(dl.note);
+
+          currentDownloadNote = note;
+          currentDownloadActive = enabled && isValidHttpsUrl(url);
+
+          // เคลียร์เนื้อหาในปุ่มก่อนใส่ไอคอนและข้อความด้วย textContent
+          while (elDownloadBtn.firstChild) {
+            elDownloadBtn.removeChild(elDownloadBtn.firstChild);
+          }
+          elDownloadBtn.appendChild(
+            createSvgIcon('M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', 'btn-icon')
+          );
+          var labelSpan = document.createElement('span');
+          labelSpan.textContent = btnText;
+          elDownloadBtn.appendChild(labelSpan);
+
+          // ห้ามใช้ attribute disabled เด็ดขาด เพื่อให้นับการคลิกแสดงหมายเหตุได้
+          elDownloadBtn.removeAttribute('disabled');
+
+          if (currentDownloadActive) {
+            elDownloadBtn.setAttribute('href', url);
+            elDownloadBtn.setAttribute('target', '_blank');
+            elDownloadBtn.setAttribute('rel', 'noopener noreferrer');
+            elDownloadBtn.removeAttribute('aria-disabled');
+            elDownloadBtn.removeAttribute('role');
+          } else {
+            elDownloadBtn.removeAttribute('href');
+            elDownloadBtn.removeAttribute('target');
+            elDownloadBtn.removeAttribute('rel');
+            elDownloadBtn.setAttribute('aria-disabled', 'true');
+            elDownloadBtn.setAttribute('role', 'button');
+            elDownloadBtn.setAttribute('tabindex', '0');
+          }
+
+          if (version) {
+            elDownloadVersion.textContent = 'เวอร์ชัน ' + version;
+            elDownloadVersion.classList.remove('hidden');
+          } else {
+            elDownloadVersion.textContent = '';
+            elDownloadVersion.classList.add('hidden');
+          }
+
+          elDownloadNote.classList.remove('is-highlighted');
+          if (note.trim()) {
+            elDownloadNote.textContent = note;
+            elDownloadNote.classList.remove('hidden');
+          } else {
+            elDownloadNote.textContent = '';
+            elDownloadNote.classList.add('hidden');
+          }
+        }
+
+        function sortPosts(rawPosts) {
+          var arr = Array.isArray(rawPosts) ? rawPosts.slice() : [];
+          return arr
+            .filter(function (p) {
+              return p && typeof p === 'object';
+            })
+            .sort(function (a, b) {
+              var pinA = a.pinned === true ? 1 : 0;
+              var pinB = b.pinned === true ? 1 : 0;
+              if (pinA !== pinB) {
+                return pinB - pinA;
+              }
+              var dateA = toText(a.date).trim();
+              var dateB = toText(b.date).trim();
+              if (dateA !== dateB) {
+                return dateB.localeCompare(dateA);
+              }
+              var createdA = toText(a.created_at).trim();
+              var createdB = toText(b.created_at).trim();
+              var timeA = createdA ? Date.parse(createdA) : NaN;
+              var timeB = createdB ? Date.parse(createdB) : NaN;
+              if (!isNaN(timeA) && !isNaN(timeB) && timeA !== timeB) {
+                return timeB - timeA;
+              }
+              return createdB.localeCompare(createdA);
+            });
+        }
+
+        function renderPosts(rawPosts) {
+          while (elPostsList.firstChild) {
+            elPostsList.removeChild(elPostsList.firstChild);
+          }
+
+          var posts = sortPosts(rawPosts);
+
+          if (posts.length === 0) {
+            elEmpty.classList.remove('hidden');
+            elPostsCount.textContent = '0 รายการ';
+            return;
+          }
+
+          elEmpty.classList.add('hidden');
+          elPostsCount.textContent = posts.length + ' รายการ';
+
+          var fragment = document.createDocumentFragment();
+
+          posts.forEach(function (post) {
+            var li = document.createElement('li');
+            var article = document.createElement('article');
+            article.className = 'post-card' + (post.pinned === true ? ' is-pinned' : '');
+
+            var title = toText(post.title);
+            var content = toText(post.content);
+            var dateText = formatThaiDate(post.date);
+            var imageUrl = toText(post.image_url).trim();
+
+            if (post.pinned === true || dateText) {
+              var metaRow = document.createElement('div');
+              metaRow.className = 'post-meta-row';
+
+              if (post.pinned === true) {
+                var badge = document.createElement('span');
+                badge.className = 'pin-badge';
+                badge.appendChild(
+                  createSvgIcon('M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z')
+                );
+                var badgeText = document.createElement('span');
+                badgeText.textContent = 'ปักหมุด';
+                badge.appendChild(badgeText);
+                metaRow.appendChild(badge);
+              }
+
+              if (dateText) {
+                var timeEl = document.createElement('time');
+                timeEl.className = 'post-date';
+                var rawDate = toText(post.date).trim();
+                if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+                  timeEl.setAttribute('datetime', rawDate);
+                }
+                timeEl.textContent = dateText;
+                metaRow.appendChild(timeEl);
+              }
+
+              article.appendChild(metaRow);
+            }
+
+            if (title) {
+              var h3 = document.createElement('h3');
+              h3.className = 'post-title';
+              h3.textContent = title;
+              article.appendChild(h3);
+            }
+
+            if (isSafeImageUrl(imageUrl)) {
+              var imgWrap = document.createElement('div');
+              imgWrap.className = 'post-image-wrap';
+
+              var img = document.createElement('img');
+              img.className = 'post-image';
+              img.setAttribute('loading', 'lazy');
+              img.setAttribute('decoding', 'async');
+              img.setAttribute('alt', title || 'รูปประกอบโพสต์');
+              img.addEventListener('error', function () {
+                imgWrap.classList.add('hidden');
+              });
+              img.setAttribute('src', imageUrl);
+
+              imgWrap.appendChild(img);
+              article.appendChild(imgWrap);
+            }
+
+            if (content) {
+              var p = document.createElement('p');
+              p.className = 'post-content';
+              p.textContent = content;
+              article.appendChild(p);
+            }
+
+            li.appendChild(article);
+            fragment.appendChild(li);
+          });
+
+          elPostsList.appendChild(fragment);
+        }
+
+        function renderSite(data) {
+          if (!data || typeof data !== 'object' || Array.isArray(data)) {
+            throw new Error('รูปแบบไฟล์ data.json ไม่ถูกต้อง');
+          }
+
+          var info = data.site_info && typeof data.site_info === 'object' ? data.site_info : {};
+          var siteTitle = toText(info.title).trim() || 'เว็บไซต์ข้อมูล';
+          var siteSubtitle = toText(info.subtitle);
+          var lastUpdatedFormatted = formatThaiDateTime(info.last_updated);
+
+          document.title = siteTitle;
+          elTitle.textContent = siteTitle;
+
+          if (siteSubtitle.trim()) {
+            elSubtitle.textContent = siteSubtitle;
+            elSubtitle.classList.remove('hidden');
+          } else {
+            elSubtitle.textContent = '';
+            elSubtitle.classList.add('hidden');
+          }
+
+          renderDownload(data.download);
+          renderPosts(data.posts);
+
+          if (lastUpdatedFormatted) {
+            elLastUpdated.textContent = 'อัปเดตล่าสุด: ' + lastUpdatedFormatted;
+          } else {
+            elLastUpdated.textContent = 'ยังไม่มีข้อมูลเวลาอัปเดต';
+          }
+
+          setViewState('ready');
+        }
+
+        function loadData() {
+          setViewState('loading');
+          elTitle.textContent = 'กำลังโหลด...';
+          elSubtitle.classList.add('hidden');
+
+          fetch('data.json', { cache: 'no-cache' })
+            .then(function (res) {
+              if (!res.ok) {
+                throw new Error('เซิร์ฟเวอร์ตอบกลับรหัส ' + res.status);
+              }
+              return res.json();
+            })
+            .then(function (data) {
+              renderSite(data);
+            })
+            .catch(function (err) {
+              elTitle.textContent = 'ไม่สามารถโหลดเว็บไซต์ได้';
+              elSubtitle.classList.add('hidden');
+              var detail = err && err.message ? err.message : 'ไม่ทราบสาเหตุ';
+              elErrorDetail.textContent = 'ไม่สามารถโหลด data.json (' + detail + ')';
+              setViewState('error');
+            });
+        }
+
+        elDownloadBtn.addEventListener('click', function (ev) {
+          if (!currentDownloadActive) {
+            ev.preventDefault();
+            showDownloadNote(true);
+          }
+        });
+
+        elDownloadBtn.addEventListener('keydown', function (ev) {
+          if (!currentDownloadActive && (ev.key === ' ' || ev.key === 'Enter')) {
+            ev.preventDefault();
+            showDownloadNote(true);
+          }
+        });
+
+        elRetry.addEventListener('click', function () {
+          loadData();
+        });
+
+        loadData();
+      })();
+    </script>
+  </body>
+</html>
