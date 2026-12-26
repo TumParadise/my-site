@@ -102,8 +102,6 @@
     @keyframes spin{to{transform:rotate(360deg)}}
     .site-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px;padding:19px 3px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
     .footer-updated{margin:0}
-    .footer-link{color:#b9c9e2;text-decoration:none;border-bottom:1px solid rgba(185,201,226,.35);padding:5px 0}
-    .footer-link:hover{color:var(--cyan)}
     .hidden{display:none!important}
     :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
     @media(min-width:720px){.posts-list{grid-template-columns:1fr}.shell{padding-top:30px}}
@@ -125,25 +123,14 @@
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="m8 12 2.5 2.5L16.5 8"/></svg>
         </div>
-        <div class="brand-caption">Official Website</div>
+        <div class="brand-caption">เว็บไซต์ทางการ</div>
       </div>
-      <div class="top-chip"><span class="live-dot"></span><span>เว็บไซต์พร้อมให้บริการ</span></div>
     </nav>
 
     <header class="hero" id="site-header">
-      <div class="eyebrow">Welcome</div>
+      <div class="eyebrow">ยินดีต้อนรับ</div>
       <h1 class="site-title" id="site-title">กำลังโหลด...</h1>
       <p class="site-subtitle hidden" id="site-subtitle"></p>
-      <div class="hero-bottom">
-        <span class="hero-tag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
-          อัปเดตข้อมูลจากระบบ
-        </span>
-        <span class="hero-tag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg>
-          ข่าวสารและประกาศ
-        </span>
-      </div>
     </header>
 
     <main id="main-content">
@@ -160,9 +147,9 @@
 
       <section class="download-card hidden" id="download-section" aria-label="ส่วนดาวน์โหลด">
         <div class="download-copy">
-          <div class="download-kicker">Get the latest</div>
-          <div class="download-title">ดาวน์โหลดไฟล์</div>
-          <p class="download-description">เข้าถึงไฟล์และเวอร์ชันล่าสุดจากเว็บไซต์</p>
+          <div class="download-kicker">เวอร์ชันล่าสุด</div>
+          <div class="download-title" id="download-title">ดาวน์โหลดไฟล์</div>
+          <p class="download-description" id="download-description">เข้าถึงไฟล์และเวอร์ชันล่าสุดจากเว็บไซต์</p>
           <span class="download-version hidden" id="download-version"></span>
         </div>
         <a id="download-btn" class="download-btn" href="#download-note">
@@ -174,7 +161,7 @@
 
       <section class="posts-section hidden" id="posts-section" aria-label="รายการโพสต์">
         <div class="section-head">
-          <div><div class="section-kicker">What's new</div><h2 class="section-title">ประกาศและโพสต์</h2></div>
+          <div><div class="section-kicker">ข่าวล่าสุด</div><h2 class="section-title">ประกาศและโพสต์</h2></div>
           <span class="section-count" id="posts-count">0 รายการ</span>
         </div>
         <div class="state-card hidden" id="state-empty">
@@ -187,7 +174,6 @@
 
     <footer class="site-footer hidden" id="site-footer">
       <p class="footer-updated" id="last-updated"></p>
-      <a class="footer-link" href="editor.html">แก้ไขข้อมูลเว็บไซต์</a>
     </footer>
   </div>
 
@@ -256,6 +242,8 @@
       const url = text(dl.url).trim();
       downloadNote = text(dl.note);
       downloadActive = enabled && validHttps(url);
+      $('download-title').textContent = text(dl.title).trim() || 'ดาวน์โหลดไฟล์';
+      $('download-description').textContent = text(dl.description).trim() || 'เข้าถึงไฟล์และเวอร์ชันล่าสุดจากเว็บไซต์';
       el.downloadText.textContent = text(dl.button_text).trim() || 'ดาวน์โหลด';
       if (downloadActive) {
         el.downloadBtn.href = url;
@@ -272,7 +260,7 @@
         el.downloadBtn.setAttribute('role','button');
         el.downloadBtn.setAttribute('tabindex','0');
       }
-      const version = text(dl.version).trim();
+      const version = text(dl.version).trim() === '0.0.0' ? '' : text(dl.version).trim();
       el.version.textContent = version ? 'เวอร์ชัน ' + version : '';
       el.version.classList.toggle('hidden',!version);
       el.note.textContent = downloadNote;

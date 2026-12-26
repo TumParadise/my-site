@@ -1030,6 +1030,7 @@
         .post-item, .btn { transition: none; }
       }
 
+      .editor-header { overflow: hidden; }
     </style>
   </head>
   <body>
@@ -1111,6 +1112,15 @@
           <span class="switch-text">เปิดให้ดาวน์โหลด</span>
           <input type="checkbox" class="switch-input" id="dl-enabled" role="switch" />
         </label>
+
+        <div class="field">
+          <label for="dl-title">หัวข้อกล่องดาวน์โหลด</label>
+          <input type="text" id="dl-title" placeholder="ดาวน์โหลดไฟล์" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="dl-description">คำอธิบายกล่องดาวน์โหลด</label>
+          <input type="text" id="dl-description" placeholder="เข้าถึงไฟล์และเวอร์ชันล่าสุดจากเว็บไซต์" autocomplete="off" />
+        </div>
 
         <div class="field-grid cols-2">
           <div class="field">
@@ -1332,6 +1342,8 @@
         var elSiteSubtitle = document.getElementById('site-subtitle');
 
         var elDlEnabled = document.getElementById('dl-enabled');
+        var elDlTitle = document.getElementById('dl-title');
+        var elDlDescription = document.getElementById('dl-description');
         var elDlButtonText = document.getElementById('dl-button-text');
         var elDlVersion = document.getElementById('dl-version');
         var elDlUrl = document.getElementById('dl-url');
@@ -1427,6 +1439,8 @@
             },
             download: {
               enabled: false,
+              title: '',
+              description: '',
               button_text: 'ดาวน์โหลด',
               url: '',
               version: '0.0.0',
@@ -1451,6 +1465,8 @@
             },
             download: {
               enabled: dl.enabled === true,
+              title: toText(dl.title),
+              description: toText(dl.description),
               button_text: toText(dl.button_text) || 'ดาวน์โหลด',
               url: toText(dl.url),
               version: toText(dl.version),
@@ -2116,6 +2132,8 @@
           elSiteSubtitle.value = state.data.site_info.subtitle;
 
           elDlEnabled.checked = state.data.download.enabled === true;
+          elDlTitle.value = state.data.download.title;
+          elDlDescription.value = state.data.download.description;
           elDlButtonText.value = state.data.download.button_text;
           elDlVersion.value = state.data.download.version;
           elDlUrl.value = state.data.download.url;
@@ -2140,6 +2158,8 @@
           state.data.site_info.subtitle = elSiteSubtitle.value;
 
           state.data.download.enabled = elDlEnabled.checked;
+          state.data.download.title = elDlTitle.value;
+          state.data.download.description = elDlDescription.value;
           state.data.download.button_text = elDlButtonText.value;
           state.data.download.version = elDlVersion.value;
           state.data.download.url = elDlUrl.value;
@@ -2476,7 +2496,7 @@
           dlMeta.style.gap = '6px';
 
           var dlLabel = document.createElement('strong');
-          dlLabel.textContent = 'ดาวน์โหลด';
+          dlLabel.textContent = dl.title.trim() || 'ดาวน์โหลดไฟล์';
           dlMeta.appendChild(dlLabel);
 
           if (dl.version.trim()) {
@@ -2487,6 +2507,10 @@
             dlMeta.appendChild(dlVer);
           }
           dlCard.appendChild(dlMeta);
+
+          var dlDesc = document.createElement('p');
+          dlDesc.textContent = dl.description.trim() || 'เข้าถึงไฟล์และเวอร์ชันล่าสุดจากเว็บไซต์';
+          dlCard.appendChild(dlDesc);
 
           var active = dl.enabled === true && isValidHttpsUrl(dl.url);
           var dlBtn = document.createElement('a');
@@ -2695,7 +2719,7 @@
         }
 
         // Event wiring
-        [elSiteTitle, elSiteSubtitle, elDlButtonText, elDlVersion, elDlUrl, elDlNote, elGhOwner, elGhRepo, elGhBranch].forEach(function (el) {
+        [elSiteTitle, elSiteSubtitle, elDlTitle, elDlDescription, elDlButtonText, elDlVersion, elDlUrl, elDlNote, elGhOwner, elGhRepo, elGhBranch].forEach(function (el) {
           el.addEventListener('input', syncFormToStateAndSave);
         });
         elDlEnabled.addEventListener('change', syncFormToStateAndSave);
