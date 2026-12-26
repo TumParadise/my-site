@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
   "site_info": {
-    "title": "ชื่อเว็บไซต์ของฉัน",
-    "subtitle": "คำอธิบายสั้นๆ",
-    "last_updated": "2026-12-26T18:50:00Z"
+    "title": "nullspace",
+    "subtitle": "ทดสอบเว็บไซต์ อย่างเป็นทางการครั้งที่ 1",
+    "last_updated": "2026-12-26T19:28:53.131Z"
   },
   "download": {
     "enabled": false,
+    "title": "ยังไม่มี app ให้ตรวจสอบ",
+    "description": "ยังไม่มีการพัฒนา",
     "button_text": "ดาวน์โหลด",
     "url": "",
     "version": "0.0.0",
@@ -22,6 +24,16 @@
       "updated_at": "2026-01-01T00:00:00Z",
       "pinned": false,
       "image_url": ""
+    },
+    {
+      "id": "3ac25ca6-927c-4531-ad94-ed8f7f1b54f3",
+      "title": "ประกาศทดสอบเวอร์ชั่น",
+      "content": "ทดสอบรายงาน",
+      "date": "2026-12-27",
+      "created_at": "2026-12-26T19:28:14.731Z",
+      "updated_at": "2026-12-26T19:28:14.731Z",
+      "pinned": false,
+      "image_url": "https://pin.it/7MbETU6uv"
     }
   ]
 }
