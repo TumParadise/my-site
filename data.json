@@ -5,6 +5,17 @@
     "subtitle": "เว็บไซต์นี้สร้างมาเพื่อ การดาวน์โหลด",
     "last_updated": "2026-12-26T19:51:49.993Z"
   },
+  "downloads": [
+    {
+      "enabled": true,
+      "title": "The.Sovereign.apk",
+      "description": "เกมหมากรุก และหมากฮอส",
+      "button_text": "ดาวน์โหลด",
+      "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
+      "version": "เวอร์ชั่น 1.5.1",
+      "note": "เวอร์ชั่นล่าสุดอย่างเป็นทางการ ผ่านการทดสอบเเล้ง"
+    }
+  ],
   "download": {
     "enabled": true,
     "title": "The.Sovereign.apk",
@@ -12,7 +23,7 @@
     "button_text": "ดาวน์โหลด",
     "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
     "version": "เวอร์ชั่น 1.5.1",
-    "note": "เวอร์ชั่นล่าสุดอย่างเป็นทางการ ผ่านการทดสอบ"
+    "note": "เวอร์ชั่นล่าสุดอย่างเป็นทางการ ผ่านการทดสอบเเล้ง"
   },
   "posts": [
     {
@@ -26,15 +37,11 @@
       "image_url": "https://i.pinimg.com/1200x/16/87/46/168746586cbdf4e7384b9ee352070eb4.jpg"
     }
   ],
-  "downloads": [
+  "videos": [
     {
-      "enabled": true,
-      "title": "The.Sovereign.apk",
-      "description": "เกมหมากรุก และหมากฮอส",
-      "button_text": "ดาวน์โหลด",
-      "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
-      "version": "เวอร์ชั่น 1.5.1",
-      "note": "เวอร์ชั่นล่าสุดอย่างเป็นทางการ ผ่านการทดสอบ"
+      "title": "Moana (2026).mp4",
+      "url": "https://drive.google.com/file/d/11IVpp7nFhOyO8sAe53hWe0-L8gby1VYR/view?usp=drivesdk",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtJpILL5nacfxIisbHbJQPMbUzRIXxaZyOW5Y-9Qe1w4dQvgzz8e0Fyyqd&s=10"
     }
   ]
 }
