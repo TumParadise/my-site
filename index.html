@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b12"><meta name="description" content="nullspace — Cyber download portal">
-<title>nullspace // DOWNLOAD PORTAL</title>
+<meta name="theme-color" content="#070b12"><meta name="description" content="nullspace — เว็บไซต์ศูนย์ดาวน์โหลด">
+<title>nullspace // ศูนย์ดาวน์โหลด</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap');
 :root{--bg:#070b12;--panel:#0d1420;--panel2:#101c2b;--line:#203448;--cyan:#5ef3ff;--blue:#477cff;--violet:#a47cff;--txt:#eaf7ff;--muted:#8296aa;--green:#70f6bd;--mono:'IBM Plex Mono',monospace;--thai:'Kanit',sans-serif}
@@ -24,23 +24,23 @@ footer{border-top:1px solid #1b2d3e;padding:24px 0 34px;color:#60778b;font:10px 
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#"><span class="brandmark"><span>⌘</span></span><span id="brandName">NULLSPACE</span></a><div class="navright"><span class="status"><i class="dot"></i> SYSTEM ONLINE</span><span class="navlabel">DIGITAL ARCHIVE / 01</span></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#"><span class="brandmark"><span>⌘</span></span><span id="brandName">nullspace</span></a><div class="navright"><span class="status"><i class="dot"></i> ระบบออนไลน์</span><span class="navlabel">คลังข้อมูลดิจิทัล / 01</span></div></div></header>
 <main class="wrap">
 <section class="hero">
- <div class="reveal"><div class="eyebrow">CYBER DOWNLOAD PORTAL / EST. 2026</div><h1>ENTER THE <span>NULLSPACE.</span></h1><p id="subtitle">A focused space for software, tools and digital releases.</p><div class="actions"><a class="btn" href="#downloads">EXPLORE DOWNLOADS <b>↗</b></a><a class="btn ghost" href="#updates">LATEST UPDATES</a></div></div>
- <div class="hero-art reveal delay1" aria-hidden="true"><div class="orb"><div class="core"><span>NS</span></div><span class="orbit-label one">NODE_01 // ACTIVE</span><span class="orbit-label two">SECURE DIGITAL ACCESS</span></div></div>
+ <div class="reveal"><div class="eyebrow">ศูนย์ดาวน์โหลดดิจิทัล / เริ่มให้บริการ 2569</div><h1>ยินดีต้อนรับสู่ <span>nullspace.</span></h1><p id="subtitle">พื้นที่รวบรวมซอฟต์แวร์ เครื่องมือ และไฟล์ดาวน์โหลด</p><div class="actions"><a class="btn" href="#downloads">ดูรายการดาวน์โหลด <b>↗</b></a><a class="btn ghost" href="#updates">ประกาศล่าสุด</a></div></div>
+ <div class="hero-art reveal delay1" aria-hidden="true"><div class="orb"><div class="core"><span>NS</span></div><span class="orbit-label one">โหนด_01 // ทำงานอยู่</span><span class="orbit-label two">ช่องทางเข้าถึงดิจิทัลที่ปลอดภัย</span></div></div>
 </section>
-<section class="downloads" id="downloads"><div class="section-head"><div><div class="eyebrow">AVAILABLE RELEASES</div><h2>DOWNLOAD CENTER</h2></div><p id="downloadCount">0 RELEASES FOUND</p></div><div id="downloadList"></div></section>
-<section class="posts" id="updates"><div class="section-head"><div><div class="eyebrow">TRANSMISSION LOG</div><h2>RECENT UPDATES</h2></div><p>NEWS / PATCH NOTES / ANNOUNCEMENTS</p></div><div class="post-grid" id="postList"></div></section>
+<section class="downloads" id="downloads"><div class="section-head"><div><div class="eyebrow">รายการที่พร้อมดาวน์โหลด</div><h2>ศูนย์ดาวน์โหลด</h2></div><p id="downloadCount">0 รายการที่พบ</p></div><div id="downloadList"></div></section>
+<section class="posts" id="updates"><div class="section-head"><div><div class="eyebrow">บันทึกประกาศ</div><h2>ข่าวสารล่าสุด</h2></div><p>ข่าวสาร / รายละเอียดเวอร์ชัน / ประกาศ</p></div><div class="post-grid" id="postList"></div></section>
 </main>
-<footer><div class="wrap foot"><span>NULLSPACE © <span id="year"></span> // ALL SYSTEMS NOMINAL</span><span>DESIGNED FOR THE DIGITAL FRONTIER</span></div></footer>
+<footer><div class="wrap foot"><span>nullspace © <span id="year"></span> // ระบบทำงานปกติ</span><span>ออกแบบเพื่อโลกดิจิทัล</span></div></footer>
 <script>
 const DATA_URL='./data.json';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function normalize(d){const raw=d?.download;const downloads=Array.isArray(d?.downloads)?d.downloads:(raw?[{...raw,name:raw.title}]:[]);return {site_info:d?.site_info||{},downloads:downloads.filter(x=>x.enabled!==false),posts:Array.isArray(d?.posts)?d.posts:[]}}
-function render(d){d=normalize(d);const info=d.site_info;document.title=(info.title||'nullspace')+' // DOWNLOAD PORTAL';$('#brandName').textContent=(info.title||'nullspace').toUpperCase();$('#subtitle').textContent=info.subtitle||'A focused space for software, tools and digital releases.';$('#downloadCount').textContent=String(d.downloads.length).padStart(2,'0')+' RELEASES FOUND';
-$('#downloadList').innerHTML=d.downloads.length?d.downloads.map((x,i)=>`<article class="download-card reveal"><div><div class="filetop"><span class="dot"></span> VERIFIED RELEASE / ${String(i+1).padStart(2,'0')}</div><div class="fileicon">↓</div><h3>${esc(x.name||'Unnamed file')}</h3><p class="desc">${esc(x.description||'')}</p><div class="meta"><span class="tag">${esc(x.version||'LATEST')}</span><span class="tag">ANDROID PACKAGE</span><span class="tag">${esc(x.note||'OFFICIAL RELEASE')}</span></div></div><div class="download-side"><small>DIRECT FILE ACCESS</small><a class="btn download-btn" href="${esc(x.url||'#')}" target="_blank" rel="noopener">DOWNLOAD <b>↓</b></a></div></article>`).join(''):'<p class="desc">ยังไม่มีรายการดาวน์โหลด</p>';
+function render(d){d=normalize(d);const info=d.site_info;document.title=(info.title||'nullspace')+' // ดาวน์โหลด PORTAL';$('#brandName').textContent=(info.title||'nullspace').toUpperCase();$('#subtitle').textContent=info.subtitle||'พื้นที่รวบรวมซอฟต์แวร์ เครื่องมือ และไฟล์ดาวน์โหลด';$('#downloadCount').textContent=String(d.downloads.length).padStart(2,'0')+' รายการที่พบ';
+$('#downloadList').innerHTML=d.downloads.length?d.downloads.map((x,i)=>`<article class="download-card reveal"><div><div class="filetop"><span class="dot"></span> ไฟล์เผยแพร่ที่ตรวจสอบแล้ว / ${String(i+1).padStart(2,'0')}</div><div class="fileicon">↓</div><h3>${esc(x.name||'Unnamed file')}</h3><p class="desc">${esc(x.description||'')}</p><div class="meta"><span class="tag">${esc(x.version||'LATEST')}</span><span class="tag">แอปพลิเคชันแอนดรอยด์</span><span class="tag">${esc(x.note||'ไฟล์เผยแพร่อย่างเป็นทางการ')}</span></div></div><div class="download-side"><small>ดาวน์โหลดไฟล์โดยตรง</small><a class="btn download-btn" href="${esc(x.url||'#')}" target="_blank" rel="noopener">ดาวน์โหลด <b>↓</b></a></div></article>`).join(''):'<p class="desc">ยังไม่มีรายการดาวน์โหลด</p>';
 $('#postList').innerHTML=d.posts.length?d.posts.map(p=>`<article class="post reveal"><h3>${esc(p.title||'Update')}</h3><p>${esc(p.content||'')}</p><time>${esc(p.date||'')}</time></article>`).join(''):'<p class="desc">ยังไม่มีประกาศ</p>'}
 $('#year').textContent=new Date().getFullYear();
 fetch(DATA_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('data.json unavailable');return r.json()}).then(render).catch(e=>{console.error(e);$('#downloadList').innerHTML='<p class="desc">ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบไฟล์ data.json</p>'});
