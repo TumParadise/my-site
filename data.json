@@ -14,6 +14,15 @@
       "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
       "version": "เวอร์ชั่น 1.5.1",
       "note": "เวอร์ชั่นล่าสุดอย่างเป็นทางการ ผ่านการทดสอบเเล้ง"
+    },
+    {
+      "enabled": true,
+      "url": "https://github.com/nov100/SoundEdge/releases/download/SoundEdge/SoundEdge.apk",
+      "version": "1.0",
+      "description": "แอปอีคิวแบบหน้าต่างลอยสำหรับ Android ปรับเสียง YouTube และแอปอื่นได้โดยไม่ต้องสลับหน้าจอ แจกฟรี",
+      "note": "แจกใช้ฟรี ต้นฉบับ",
+      "button_text": "ดาวน์โหลด",
+      "title": "SoundEdge "
     }
   ],
   "download": {
@@ -37,11 +46,5 @@
       "image_url": "https://i.pinimg.com/1200x/16/87/46/168746586cbdf4e7384b9ee352070eb4.jpg"
     }
   ],
-  "videos": [
-    {
-      "title": "Moana (2026).mp4",
-      "url": "https://drive.google.com/file/d/11IVpp7nFhOyO8sAe53hWe0-L8gby1VYR/view?usp=drivesdk",
-      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtJpILL5nacfxIisbHbJQPMbUzRIXxaZyOW5Y-9Qe1w4dQvgzz8e0Fyyqd&s=10"
-    }
-  ]
+  "videos": []
 }
