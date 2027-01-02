@@ -18,23 +18,23 @@
     {
       "enabled": true,
       "url": "https://drive.google.com/uc?export=download&id=1DzaZU9naPtBuNxx_CaCUKv3j5X9NgkIr",
-      "version": "1.0",
-      "description": "แอปอีคิวแบบหน้าต่างลอยสำหรับ Android ปรับเสียง YouTube และแอปอื่นได้โดยไม่ต้องสลับหน้าจอ แจกฟรี",
+      "version": "1.0.0",
+      "description": "SonicTune แอปอีควอไลเซอร์สำหรับ Android ช่วยปรับแต่งเสียงให้ถูกใจ ใช้งานบนมือถือได้สะดวก",
       "note": "แจกฟรี ตัวเต็ม",
       "button_text": "ดาวน์โหลด",
+      "title": "SonicTune"
+    },
+    {
+      "enabled": true,
+      "url": "https://drive.google.com/uc?export=download&id=1ouOaGmCIt9ugrx1uPRGYzow49uxfyb4O",
+      "version": "1.0",
+      "description": "แอปอีคิวแบบหน้าต่างลอยสำหรับ Android ปรับเสียง YouTube และแอปอื่นได้โดยไม่ต้องสลับหน้าจอ แจกฟรี",
+      "note": "แจกฟรี",
+      "button_text": "ดาวน์โหลด",
       "title": "SoundEdge"
-    }
-  ],
-  "download": {
-    "enabled": true,
-    "title": "The.Sovereign",
-    "description": "เกมหมากรุก และหมากฮอส",
-    "button_text": "ดาวน์โหลด",
-    "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
-    "version": "เวอร์ชั่น 1.5.1",
-    "note": "เวอร์ชั่นล่าสุดอย่างเป็นทางการ ผ่านการทดสอบเเล้ง"
-  },
-  "posts": [
+    },
+   }
+    "posts": [
     {
       "id": "3ac25ca6-927c-4531-ad94-ed8f7f1b54f3",
       "title": "ประกาศทดสอบเวอร์ชั่น",
