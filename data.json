@@ -32,9 +32,18 @@
       "note": "แจกฟรี",
       "button_text": "ดาวน์โหลด",
       "title": "SoundEdge"
-    },
-   }
-    "posts": [
+    }
+  ],
+  "download": {
+    "enabled": true,
+    "title": "The.Sovereign",
+    "description": "เกมหมากรุก และหมากฮอส",
+    "button_text": "ดาวน์โหลด",
+    "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
+    "version": "เวอร์ชั่น 1.5.1",
+    "note": "เวอร์ชั่นล่าสุดอย่างเป็นทางการ ผ่านการทดสอบเเล้ง"
+  },
+  "posts": [
     {
       "id": "3ac25ca6-927c-4531-ad94-ed8f7f1b54f3",
       "title": "ประกาศทดสอบเวอร์ชั่น",
