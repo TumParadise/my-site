@@ -8,7 +8,7 @@
   "downloads": [
     {
       "enabled": true,
-      "title": "The.Sovereign.apk",
+      "title": "The.Sovereign",
       "description": "เกมหมากรุก และหมากฮอส",
       "button_text": "ดาวน์โหลด",
       "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
@@ -17,17 +17,17 @@
     },
     {
       "enabled": true,
-      "url": "https://github.com/nov100/SoundEdge/releases/download/SoundEdge/SoundEdge.apk",
+      "url": "https://drive.google.com/uc?export=download&id=1DzaZU9naPtBuNxx_CaCUKv3j5X9NgkIr",
       "version": "1.0",
       "description": "แอปอีคิวแบบหน้าต่างลอยสำหรับ Android ปรับเสียง YouTube และแอปอื่นได้โดยไม่ต้องสลับหน้าจอ แจกฟรี",
-      "note": "แจกใช้ฟรี ต้นฉบับ",
+      "note": "แจกฟรี ตัวเต็ม",
       "button_text": "ดาวน์โหลด",
-      "title": "SoundEdge "
+      "title": "SoundEdge"
     }
   ],
   "download": {
     "enabled": true,
-    "title": "The.Sovereign.apk",
+    "title": "The.Sovereign",
     "description": "เกมหมากรุก และหมากฮอส",
     "button_text": "ดาวน์โหลด",
     "url": "https://github.com/TumParadise/my-site/releases/download/apk/The.Sovereign.apk",
